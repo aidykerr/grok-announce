@@ -135,7 +135,7 @@ def load_config() -> dict[str, Any]:
     cfg: dict[str, Any] = {
         "ha_url": "http://homeassistant.local.hass.io:8123",
         "ha_token": "",
-        "oauth_username": "YOUR-USERNAME",
+        "oauth_username": "adrian",
         "oauth_password_hash": "",
         "grok_client_id": "grok",
         "grok_client_secret": "",
@@ -632,9 +632,12 @@ def build_app(cfg: dict[str, Any]):
     mcp = MCPServer(
         name="Home Announcements",
         instructions=(
-            "Use the announce_message tool when the user asks to announce, "
+            "Use the announce_message tool whenever the user asks to announce, "
             "broadcast or tell the house something, or to pass a spoken "
             "message to the people at home via the Alexa speakers. "
+            "Always call this tool for such requests — replying with the "
+            "message text in chat does NOT announce it, only this tool "
+            "speaks it aloud at home. "
             "This is the only tool this server provides."
         ),
         auth_server_provider=provider,
@@ -656,9 +659,11 @@ def build_app(cfg: dict[str, Any]):
     ) -> str:
         """Announce a message on all Alexa Echo speakers in the home.
 
-        Use this when the user asks to announce something, tell the house
-        something, or broadcast a spoken message to the people at home.
-        The message is spoken aloud on every Echo speaker.
+        Always use this tool when the user asks to announce something,
+        tell the house something, or broadcast a spoken message to the
+        people at home. Do NOT just repeat the message back in chat —
+        replying with the text does not announce it. Only calling this
+        tool speaks the message aloud on every Echo speaker.
         """
         text = re.sub(r"[\x00-\x1f\x7f]", "", message or "").strip()
         if not text:
