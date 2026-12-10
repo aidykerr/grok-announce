@@ -1,0 +1,32 @@
+name: Grok Announce
+description: Single-tool MCP server that lets Grok announce messages on the home Alexa speakers
+version: 1.0.0
+slug: grok_announce
+arch:
+  - aarch64
+startup: application
+boot: auto
+map:
+  - data:rw
+ports:
+  8000/tcp: 8000
+options:
+  ha_url: http://homeassistant.local.hass.io:8123
+  ha_token: ""
+  oauth_username: YOUR-USERNAME
+  oauth_password_hash: ""
+  grok_client_id: grok
+  grok_client_secret: ""
+  public_url: https://YOUR-DOMAIN.duckdns.org/announce-mcp
+  max_message_length: 200
+  rate_limit_seconds: 10
+schema:
+  ha_url: str
+  ha_token: password
+  oauth_username: str
+  oauth_password_hash: password
+  grok_client_id: str
+  grok_client_secret: password
+  public_url: str
+  max_message_length: int
+  rate_limit_seconds: int
